@@ -6,7 +6,7 @@
   </head>
   <body>
       <form action="save" method="post">
-          username: <input type="text" name="username"/>
+          username: <input type="text" name="userName"/>
           age: <input type="text" name="age"/>
           <button type="submit">전송</button>
       </form>
