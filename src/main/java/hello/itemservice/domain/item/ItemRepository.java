@@ -1,4 +1,4 @@
-package hello.itemservice.domain;
+package hello.itemservice.domain.item;
 
 import org.springframework.stereotype.Repository;
 
@@ -9,8 +9,9 @@ import java.util.Map;
 
 @Repository
 public class ItemRepository {
-    private static final Map<Long, Item> store = new HashMap<>();
-    private static long sequence = 0L;
+
+    private static final Map<Long, Item> store = new HashMap<>(); //static
+    private static long sequence = 0L; //static
 
     public Item save(Item item) {
         item.setId(++sequence);
@@ -18,7 +19,7 @@ public class ItemRepository {
         return item;
     }
 
-    public Item findById(long id) {
+    public Item findById(Long id) {
         return store.get(id);
     }
 
@@ -27,11 +28,10 @@ public class ItemRepository {
     }
 
     public void update(Long itemId, Item updateParam) {
-        Item item = findById(itemId);
-
-        item.setItemName(updateParam.getItemName());
-        item.setPrice(updateParam.getPrice());
-        item.setQuantity(updateParam.getQuantity());
+        Item findItem = findById(itemId);
+        findItem.setItemName(updateParam.getItemName());
+        findItem.setPrice(updateParam.getPrice());
+        findItem.setQuantity(updateParam.getQuantity());
     }
 
     public void clearStore() {

@@ -1,12 +1,11 @@
-package hello.itemservice.domain;
+package hello.itemservice.domain.item;
 
-import lombok.Getter;
-import lombok.Setter;
+import lombok.Data;
 
-@Getter
-@Setter
+@Data
 public class Item {
-    private long Id;
+
+    private Long id;
     private String itemName;
     private Integer price;
     private Integer quantity;
