@@ -1,11 +1,11 @@
-package hello.itemservice.web.validation;
+package hello.itemservice.web.validation.item;
 
 import hello.itemservice.domain.item.Item;
 import hello.itemservice.domain.item.ItemRepository;
 import hello.itemservice.domain.item.SaveCheck;
 import hello.itemservice.domain.item.UpdateCheck;
-import hello.itemservice.web.validation.form.ItemSaveForm;
-import hello.itemservice.web.validation.form.ItemUpdateForm;
+import hello.itemservice.web.item.form.ItemSaveForm;
+import hello.itemservice.web.item.form.ItemUpdateForm;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Controller;
@@ -19,7 +19,7 @@ import java.util.List;
 
 @Slf4j
 @Controller
-@RequestMapping("/validation/v4/items")
+@RequestMapping("/items")
 @RequiredArgsConstructor
 public class ValidationItemControllerV4 {
 
@@ -29,20 +29,20 @@ public class ValidationItemControllerV4 {
     public String items(Model model) {
         List<Item> items = itemRepository.findAll();
         model.addAttribute("items", items);
-        return "validation/v4/items";
+        return "/items";
     }
 
     @GetMapping("/{itemId}")
     public String item(@PathVariable long itemId, Model model) {
         Item item = itemRepository.findById(itemId);
         model.addAttribute("item", item);
-        return "validation/v4/item";
+        return "/item";
     }
 
     @GetMapping("/add")
     public String addForm(Model model) {
         model.addAttribute("item", new Item());
-        return "validation/v4/addForm";
+        return "/addForm";
     }
 
 //    @PostMapping("/add")
@@ -58,13 +58,13 @@ public class ValidationItemControllerV4 {
 
         if (bindingResult.hasErrors()) {
             log.info("Errors: {}", bindingResult);
-            return "validation/v4/addForm";
+            return "/addForm";
         }
 
         Item savedItem = itemRepository.save(item);
         redirectAttributes.addAttribute("itemId", savedItem.getId());
         redirectAttributes.addAttribute("status", true);
-        return "redirect:/validation/v4/items/{itemId}";
+        return "redirect://items/{itemId}";
     }
 
 //    @PostMapping("/add")
@@ -80,20 +80,20 @@ public class ValidationItemControllerV4 {
 
         if (bindingResult.hasErrors()) {
             log.info("Errors: {}", bindingResult);
-            return "validation/v4/addForm";
+            return "/addForm";
         }
 
         Item savedItem = itemRepository.save(item);
         redirectAttributes.addAttribute("itemId", savedItem.getId());
         redirectAttributes.addAttribute("status", true);
-        return "redirect:/validation/v4/items/{itemId}";
+        return "redirect://items/{itemId}";
     }
 
     @GetMapping("/{itemId}/edit")
     public String editForm(@PathVariable Long itemId, Model model) {
         Item item = itemRepository.findById(itemId);
         model.addAttribute("item", item);
-        return "validation/v4/editForm";
+        return "/editForm";
     }
 
     @PostMapping("/add")
@@ -109,7 +109,7 @@ public class ValidationItemControllerV4 {
 
         if (bindingResult.hasErrors()) {
             log.info("Errors: {}", bindingResult);
-            return "validation/v4/addForm";
+            return "/addForm";
         }
 
         Item item = new Item();
@@ -120,7 +120,7 @@ public class ValidationItemControllerV4 {
         Item savedItem = itemRepository.save(item);
         redirectAttributes.addAttribute("itemId", savedItem.getId());
         redirectAttributes.addAttribute("status", true);
-        return "redirect:/validation/v4/items/{itemId}";
+        return "redirect://items/{itemId}";
     }
 
 //    @PostMapping("/{itemId}/edit")
@@ -135,11 +135,11 @@ public class ValidationItemControllerV4 {
 
         if (bindingResult.hasErrors()) {
             log.info("Errors: {}", bindingResult);
-            return "validation/v4/editForm";
+            return "/editForm";
         }
 
         itemRepository.update(itemId, item);
-        return "redirect:/validation/v4/items/{itemId}";
+        return "redirect://items/{itemId}";
     }
 
 //    @PostMapping("/{itemId}/edit")
@@ -154,11 +154,11 @@ public class ValidationItemControllerV4 {
 
         if (bindingResult.hasErrors()) {
             log.info("Errors: {}", bindingResult);
-            return "validation/v4/editForm";
+            return "/editForm";
         }
 
         itemRepository.update(itemId, item);
-        return "redirect:/validation/v4/items/{itemId}";
+        return "redirect://items/{itemId}";
     }
 
     @PostMapping("/{itemId}/edit")
@@ -173,7 +173,7 @@ public class ValidationItemControllerV4 {
 
         if (bindingResult.hasErrors()) {
             log.info("Errors: {}", bindingResult);
-            return "validation/v4/editForm";
+            return "/editForm";
         }
 
         Item updateItem = new Item();
@@ -182,7 +182,7 @@ public class ValidationItemControllerV4 {
         updateItem.setQuantity(form.getQuantity());
 
         itemRepository.update(itemId, updateItem);
-        return "redirect:/validation/v4/items/{itemId}";
+        return "redirect://items/{itemId}";
     }
 
 }
