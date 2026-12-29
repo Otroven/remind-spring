@@ -83,7 +83,7 @@ public class JdbcTemplateItemRepositoryV1 implements ItemRepository {
         String itemName = cond.getItemName();
         Integer maxPrice = cond.getMaxPrice();
 
-        String sql = "select * from item from item";
+        String sql = "select * from item";
 
         //동적 쿼리
         if (StringUtils.hasText(itemName) || maxPrice != null) {
@@ -105,6 +105,6 @@ public class JdbcTemplateItemRepositoryV1 implements ItemRepository {
             param.add(maxPrice);
         }
         log.info("sql={}", sql);
-        return template.query(sql, itemRowMapper());
+        return template.query(sql, itemRowMapper(), param.toArray());
     }
 }
